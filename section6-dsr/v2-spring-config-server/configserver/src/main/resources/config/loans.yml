@@ -1,0 +1,37 @@
+server:
+  port: 8090
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ''
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  config:
+    import:
+      - "application-qa.yml"
+      - "application-prod.yml"
+  profiles:
+    active: prod
+
+
+build:
+  version: LOANS_V1
+
+loans:
+  message: "Welcome to DSRTECHSOL LOANS related Local APIs "
+  contactDetails:
+    name: "Kubera - Developer"
+    email: "Kubera@dsrtechsol.com"
+  onCallSupport:
+    - (909) 420-1234
+    - (990) 420-1345
+
+
